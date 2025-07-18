@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= content_for?(:title) ? yield(:title) : "TravelPro - Sistema Administrativo" %></title>
+    <meta name="description" content="<%= content_for?(:description) ? yield(:description) : "Sistema administrativo TravelPro" %>">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+
+  <body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+      <div class="hidden md:flex md:flex-shrink-0">
+        <%= render 'shared/sidebar' %>
+      </div>
+
+      <div id="mobile-sidebar-overlay" class="fixed inset-0 z-40 md:hidden hidden">
+        <div class="fixed inset-0 bg-gray-600 bg-opacity-75" onclick="toggleMobileSidebar()"></div>
+        <div class="relative flex-1 flex flex-col max-w-xs w-full bg-white">
+          <div class="absolute top-0 right-0 -mr-12 pt-2">
+            <button onclick="toggleMobileSidebar()" class="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+              <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <%= render 'shared/sidebar' %>
+        </div>
+      </div>
+
+      <div class="flex flex-col w-0 flex-1 overflow-hidden">
+        <%= render 'shared/header' %>
+
+        <main class="flex-1 relative overflow-y-auto focus:outline-none">
+          <div class="py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+              <% if notice %>
+                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                  <span class="block sm:inline"><%= notice %></span>
+                </div>
+              <% end %>
+
+              <% if alert %>
+                <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                  <span class="block sm:inline"><%= alert %></span>
+                </div>
+              <% end %>
+
+              <%= yield %>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      function toggleMobileSidebar() {
+        const overlay = document.getElementById('mobile-sidebar-overlay');
+        overlay.classList.toggle('hidden');
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const header = document.querySelector('header .flex.items-center.justify-end');
+        if (header && !document.getElementById('mobile-menu-button')) {
+          const mobileButton = document.createElement('button');
+          mobileButton.id = 'mobile-menu-button';
+          mobileButton.className = 'md:hidden p-2 text-gray-400 hover:text-gray-600 mr-4';
+          mobileButton.onclick = toggleMobileSidebar;
+          mobileButton.innerHTML = `
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          `;
+          header.insertBefore(mobileButton, header.firstChild);
+        }
+      });
+    </script>
+  </body>
+</html>
+
